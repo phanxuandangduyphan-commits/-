@@ -1,0 +1,17 @@
+name = "hq-ba-khi-api"
+main = "worker.js"          # worker.js import admins.js. Muốn dán 1 file vào dashboard thì dùng worker-single.js
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "duydz"
+database_id = "01946119-c6ac-44ae-8d93-e03a09b9fda8"
+
+[vars]
+ALLOW_ORIGIN = "*"   # đổi thành https://ten-mien-cua-ban.com để chỉ web của bạn gọi được
+# Secrets (wrangler secret put): SESSION_SECRET, PEPPER   (tài khoản admin nằm trong admins.js)
+# Telegram token / danh sách kênh quét cấu hình ngay trong Admin > Scan (lưu D1), không cần secret.
+
+# Mỗi phút: xóa key hết hạn + quét 1 lô kênh TikTok tìm rương/túi
+[triggers]
+crons = ["* * * * *"]
